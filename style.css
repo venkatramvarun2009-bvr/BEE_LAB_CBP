@@ -1,0 +1,440 @@
+:root {
+    --bg: #f5f7fa;
+    --panel: #fff;
+    --ink: #172538;
+    --muted: #607086;
+    --accent: #2459b5;
+    --border: #dce3eb;
+    --r: #c64747;
+    --y: #a66e09;
+    --b: #2459b5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.6 system-ui,-apple-system,sans-serif;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px max(5vw,20px);
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 750;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    color: var(--muted);
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 24px;
+}
+
+section {
+    scroll-margin-top: 90px;
+    margin-bottom: 72px;
+}
+
+.hero {
+    padding: 72px 0 30px;
+    max-width: 800px;
+}
+
+h1 {
+    font-size: clamp(48px,7vw,86px);
+    line-height: 1.04;
+    letter-spacing: -.065em;
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: clamp(26px,4vw,38px);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    margin: 8px 0;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+p {
+    color: var(--muted);
+    margin: 8px 0 16px;
+}
+
+.hero p {
+    font-size: 19px;
+    max-width: 620px;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .14em;
+    color: var(--accent);
+}
+
+.tag {
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 5px 12px;
+    white-space: nowrap;
+}
+
+.primary,.secondary,button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink);
+    transition: background .18s,transform .18s;
+}
+
+.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+.hero .secondary {
+    margin-left: 8px;
+}
+
+button:hover,.secondary:hover {
+    background: #eaf0f9;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+:focus-visible {
+    outline: 3px solid #7197e0;
+    outline-offset: 3px;
+}
+
+.sectionhead {
+    margin-bottom: 22px;
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.circuit {
+    display: block;
+    width: 100%;
+    height: 160px;
+    margin: 15px 0;
+    color: var(--accent);
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 290px 1fr;
+    gap: 18px;
+    align-items: start;
+}
+
+.controls {
+    position: sticky;
+    top: 90px;
+}
+
+.controls label {
+    display: block;
+    margin: 18px 0 6px;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+input,select {
+    font: inherit;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    width: 100%;
+    background: white;
+}
+
+input[type=range] {
+    padding: 0;
+    accent-color: var(--accent);
+}
+
+output {
+    float: right;
+}
+
+.switch {
+    display: flex;
+    gap: 6px;
+    background: var(--bg);
+    padding: 4px;
+    border-radius: 30px;
+}
+
+.switch button {
+    flex: 1;
+    border: 0;
+    background: transparent;
+}
+
+.switch .selected {
+    background: var(--accent);
+    color: white;
+}
+
+.results {
+    display: grid;
+    gap: 16px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+}
+
+.metric {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.metric small {
+    color: var(--muted);
+    display: block;
+}
+
+.metric strong {
+    font-size: clamp(17px,2.5vw,26px);
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.charthead,.charttools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.charttools {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.charttools select {
+    width: auto;
+    padding: 6px;
+}
+
+.charttools input {
+    width: 100px;
+}
+
+canvas {
+    width: 100%;
+    display: block;
+    height: 340px;
+}
+
+#wave {
+    height: 250px;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.r {
+    color: var(--r);
+}
+
+.y {
+    color: var(--y);
+}
+
+.b {
+    color: var(--b);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    color: var(--muted);
+}
+
+.tablewrap {
+    overflow: auto;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 5vw;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#error {
+    color: #a62929;
+    font-size: 12px;
+}
+
+@media (max-width:760px) {
+    header {
+        position: static;
+        flex-wrap: wrap;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    header>.tag {
+        display: none;
+    }
+
+    .workspace,.two {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        position: static;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    main {
+        padding: 0 14px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    canvas {
+        height: 290px;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+
+    .hero .secondary {
+        margin: 8px 0;
+    }
+
+    section {
+        margin-bottom: 45px;
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+
+}

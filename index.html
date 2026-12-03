@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   BEE Lab — Three-phase simulator
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <a class="brand" href="#">
+    <span class="logo">
+     ∿
+    </span>
+    BEE Lab
+   </a>
+   <nav>
+    <a href="#learn">
+     Learn
+    </a>
+    <a href="#simulator">
+     Simulator
+    </a>
+    <a href="#reference">
+     Reference
+    </a>
+   </nav>
+   <span class="tag">
+    BEEE · CBP
+   </span>
+  </header>
+  <main>
+   <section class="hero">
+    <span class="eyebrow">
+     INTERACTIVE ELECTRICAL ENGINEERING LAB
+    </span>
+    <h1>
+     Three phases.
+     <br/>
+     One clear picture.
+    </h1>
+    <p>
+     Explore balanced star and delta connections, calculate electrical quantities and watch the relationships come alive in real time.
+    </p>
+    <a class="primary" href="#simulator">
+     Launch simulator ↗
+    </a>
+    <a class="secondary" href="#learn">
+     Explore the theory ↓
+    </a>
+   </section>
+   <section id="learn">
+    <div class="sectionhead">
+     <span class="eyebrow">
+      01 / UNDERSTAND
+     </span>
+     <h2>
+      Two connections, different relationships.
+     </h2>
+     <p>
+      Three sinusoidal AC quantities separated by 120° form a balanced three-phase system.
+     </p>
+    </div>
+    <div class="two">
+     <article class="panel">
+      <span class="tag">
+       Y · STAR
+      </span>
+      <svg aria-label="Star connection" class="circuit" viewbox="0 0 300 180">
+       <g fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M150 90V20 M150 90L50 150 M150 90L250 150">
+        </path>
+        <g fill="var(--panel)">
+         <rect height="35" rx="3" width="18" x="141" y="40">
+         </rect>
+         <rect height="35" rx="3" transform="rotate(59 100 120)" width="18" x="91" y="103">
+         </rect>
+         <rect height="35" rx="3" transform="rotate(-59 200 120)" width="18" x="191" y="103">
+         </rect>
+        </g>
+       </g>
+       <g fill="currentColor" font-size="13">
+        <circle cx="150" cy="90" r="4">
+        </circle>
+        <text x="161" y="92">
+         N
+        </text>
+        <text x="145" y="14">
+         R
+        </text>
+        <text x="35" y="165">
+         Y
+        </text>
+        <text x="253" y="165">
+         B
+        </text>
+       </g>
+      </svg>
+      <h3>
+       Star connection
+      </h3>
+      <p>
+       Each phase is connected to a common neutral point. Line voltage is √3 times phase voltage; line and phase currents are equal.
+      </p>
+     </article>
+     <article class="panel">
+      <span class="tag">
+       Δ · DELTA
+      </span>
+      <svg aria-label="Delta connection" class="circuit" viewbox="0 0 300 180">
+       <g fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M150 20L50 150H250Z">
+        </path>
+        <g fill="var(--panel)">
+         <rect height="35" rx="3" transform="rotate(38 100 85)" width="18" x="91" y="67">
+         </rect>
+         <rect height="35" rx="3" transform="rotate(-38 200 85)" width="18" x="191" y="67">
+         </rect>
+         <rect height="18" rx="3" width="36" x="132" y="141">
+         </rect>
+        </g>
+       </g>
+       <g fill="currentColor" font-size="13">
+        <text x="145" y="14">
+         R
+        </text>
+        <text x="35" y="165">
+         Y
+        </text>
+        <text x="253" y="165">
+         B
+        </text>
+       </g>
+      </svg>
+      <h3>
+       Delta connection
+      </h3>
+      <p>
+       Phase loads form a closed loop. Line and phase voltages are equal; line current is √3 times phase current.
+      </p>
+     </article>
+    </div>
+   </section>
+   <section id="simulator">
+    <div class="sectionhead">
+     <span class="eyebrow">
+      02 / EXPERIMENT
+     </span>
+     <h2>
+      Interactive simulator
+     </h2>
+     <p>
+      Change the supply and load parameters. All displayed electrical magnitudes are RMS.
+     </p>
+    </div>
+    <div class="workspace">
+     <aside class="panel controls">
+      <h3>
+       Configuration
+      </h3>
+      <label>
+       Connection
+      </label>
+      <div class="switch">
+       <button aria-pressed="true" class="selected" id="star">
+        Y Star
+       </button>
+       <button aria-pressed="false" id="delta">
+        Δ Delta
+       </button>
+      </div>
+      <label for="voltage">
+       Line voltage (V)
+      </label>
+      <input id="voltage" max="100000" min="0" type="number" value="415"/>
+      <label for="impedance">
+       Phase impedance magnitude (Ω)
+      </label>
+      <input id="impedance" max="100000" min="0.01" step="0.1" type="number" value="20"/>
+      <label for="pf">
+       Power factor
+       <output id="pfval">
+        0.80
+       </output>
+      </label>
+      <input id="pf" max="1" min="0" step="0.01" type="range" value="0.8"/>
+      <label for="load">
+       Load type
+      </label>
+      <select id="load">
+       <option value="1">
+        Lagging (inductive)
+       </option>
+       <option value="-1">
+        Leading (capacitive)
+       </option>
+      </select>
+      <label for="freq">
+       Frequency (Hz)
+      </label>
+      <input id="freq" max="400" min="1" type="number" value="50"/>
+      <p id="error" role="alert">
+      </p>
+      <button class="secondary" id="reset">
+       ↺ Reset defaults
+      </button>
+     </aside>
+     <div class="results">
+      <div aria-live="polite" class="metrics" id="metrics">
+      </div>
+      <article class="panel">
+       <div class="charthead">
+        <div>
+         <h3>
+          Rotating phasors
+         </h3>
+         <p>
+          Positive R–Y–B sequence · normalized lengths
+         </p>
+        </div>
+        <button class="secondary" id="pause">
+         Ⅱ Pause
+        </button>
+       </div>
+       <div class="charttools">
+        <label for="quantity">
+         Display
+        </label>
+        <select id="quantity">
+         <option value="phase">
+          Phase quantities
+         </option>
+         <option value="line">
+          Line quantities
+         </option>
+        </select>
+        <label for="speed">
+         Speed
+        </label>
+        <input id="speed" max="2" min="0.1" step="0.1" type="range" value="0.6"/>
+       </div>
+       <canvas aria-label="Rotating voltage and current phasors" id="phasor">
+       </canvas>
+       <div class="legend">
+        <span class="r">
+         ● R / RY
+        </span>
+        <span class="y">
+         ● Y / YB
+        </span>
+        <span class="b">
+         ● B / BR
+        </span>
+        <span>
+         Solid: voltage · Dashed: current
+        </span>
+       </div>
+      </article>
+      <article class="panel">
+       <h3>
+        AC waveforms
+       </h3>
+       <p>
+        Two electrical cycles · voltage and current normalized separately
+       </p>
+       <canvas aria-label="Animated three-phase voltage and current waveforms" id="wave">
+       </canvas>
+       <div class="legend" id="period">
+       </div>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="reference">
+    <div class="sectionhead">
+     <span class="eyebrow">
+      03 / REFERENCE
+     </span>
+     <h2>
+      The mathematics behind the simulation
+     </h2>
+    </div>
+    <article class="panel tablewrap">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Quantity
+        </th>
+        <th>
+         Star (Y)
+        </th>
+        <th>
+         Delta (Δ)
+        </th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>
+         Phase voltage
+        </td>
+        <td>
+         Vₗ / √3
+        </td>
+        <td>
+         Vₗ
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Phase current
+        </td>
+        <td>
+         Vₚ / |Z|
+        </td>
+        <td>
+         Vₚ / |Z|
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Line current
+        </td>
+        <td>
+         Iₚ
+        </td>
+        <td>
+         √3 Iₚ
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Active power
+        </td>
+        <td colspan="2">
+         √3 Vₗ Iₗ cos φ
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Reactive power
+        </td>
+        <td colspan="2">
+         √3 Vₗ Iₗ sin φ (signed)
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Apparent power
+        </td>
+        <td colspan="2">
+         √3 Vₗ Iₗ
+        </td>
+       </tr>
+      </tbody>
+     </table>
+     <p>
+      For identical phase impedance and supply voltage, delta draws three times the line current and active power of star at the same power factor. The line-to-line voltage leads its corresponding line-to-neutral voltage by 30°; in delta, line current lags the corresponding branch current by 30° for positive sequence.
+     </p>
+    </article>
+    <article class="panel" style="margin-top: 16px;">
+     <h3>Applications</h3>
+     <div class="two">
+      <div>
+       <h4>Star (Y) connection</h4>
+       <p>Used in three-phase, four-wire distribution systems to supply both single-phase and three-phase loads. Also used during star-delta motor starting to reduce starting current.</p>
+      </div>
+      <div>
+       <h4>Delta (Δ) connection</h4>
+       <p>Common in industrial three-phase motors and transformer windings. In suitable star-delta starters, the motor switches to delta for normal operation at its rated voltage.</p>
+      </div>
+     </div>
+    </article>
+   </section>
+  </main>
+  <footer>
+   BEE Lab · Three-phase Star/Delta Calculator and Simulator
+   <span>
+    Course-based project · BEEE
+   </span>
+  </footer>
+ </body>
+</html>
