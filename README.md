@@ -5,9 +5,6 @@ Static HTML/CSS/JavaScript course-based project. No packages or backend required
 ## Run locally
 Double-click `index.html` to open the project in your browser. No Python, Node.js, or installation is needed. For localhost, optionally use the VS Code Live Server extension.
 
-## Deploy to Vercel
-Upload this directory to a Git repository and import it in Vercel. Choose Other as the framework preset, leave build command unset and use the repository root as the output (static files). No environment variables needed.
-
 ## Files
 - index.html: page structure, theory, diagrams and simulator controls
 - style.css: responsive visual design
